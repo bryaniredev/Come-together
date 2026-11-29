@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Come Together</title>
+  <meta name="description" content="All my GitHub Pages apps and favourite links, in one place.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f3ee" id="theme-color">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply a saved theme before first paint so there is no flash.
+    try {
+      var t = JSON.parse(localStorage.getItem("come-together:theme"));
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="m19 6-.9 13.2A2 2 0 0 1 16.1 21H7.9a2 2 0 0 1-2-1.8L5 6"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Come Together home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" style="isolation:isolate">
+          <circle cx="12" cy="16" r="9" fill="#6d5cff"/>
+          <circle cx="20" cy="16" r="9" fill="#ff7a59" style="mix-blend-mode:multiply"/>
+        </svg>
+        <span>Come Together</span>
+      </a>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Change theme" data-tip="Theme" data-tip-pos="bottom-end">
+        <svg class="i"><use href="#i-monitor"/></svg>
+      </button>
+    </header>
+
+    <section class="hero">
+      <a class="profile-chip" id="profile-chip" href="https://github.com/bryaniredev" target="_blank" rel="noopener">
+        <img id="avatar" src="https://github.com/bryaniredev.png?size=64" alt="" width="22" height="22">
+        <span id="profile-name">@bryaniredev</span>
+      </a>
+      <h1>Everything I've built <span class="nowrap">&amp; bookmarked,</span> <span class="grad">together.</span></h1>
+      <p class="lede">My live GitHub Pages apps in one tab, and the rest of the web I keep coming back to in the other.</p>
+    </section>
+
+    <div id="controls-sentinel" aria-hidden="true"></div>
+    <div class="controls" id="controls">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button class="tab" role="tab" type="button" id="tab-pages" data-tab="pages" aria-controls="panel-pages" aria-selected="true">
+          <svg class="i"><use href="#i-layers"/></svg>
+          <span>GitHub Pages</span>
+          <span class="count" id="count-pages"></span>
+        </button>
+        <button class="tab" role="tab" type="button" id="tab-links" data-tab="links" aria-controls="panel-links" aria-selected="false" tabindex="-1">
+          <svg class="i"><use href="#i-bookmark"/></svg>
+          <span>My Links</span>
+          <span class="count" id="count-links"></span>
+        </button>
+      </div>
+
+      <div class="search" role="search">
+        <svg class="i search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search apps…" aria-label="Search" autocomplete="off" spellcheck="false">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+          <svg class="i"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <main>
+      <!-- Tab 1: GitHub Pages -->
+      <section class="panel" id="panel-pages" role="tabpanel" aria-labelledby="tab-pages" tabindex="-1">
+        <h2 class="sr-only">GitHub Pages apps</h2>
+        <div class="panel-bar">
+          <p class="status" id="pages-status" aria-live="polite"></p>
+          <div class="bar-actions">
+            <label class="select">
+              <span class="sr-only">Sort apps</span>
+              <select id="sort">
+                <option value="updated">Recently updated</option>
+                <option value="name">Name A–Z</option>
+                <option value="language">Language</option>
+              </select>
+              <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </label>
+            <button class="icon-btn bordered" id="refresh" type="button" aria-label="Refresh from GitHub" data-tip="Refresh from GitHub" data-tip-pos="end">
+              <svg class="i"><use href="#i-refresh"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="grid" id="pages-grid"></div>
+        <div class="empty" id="pages-empty" hidden></div>
+      </section>
+
+      <!-- Tab 2: My Links -->
+      <section class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" tabindex="-1" hidden>
+        <h2 class="sr-only">My links</h2>
+        <form class="add-card" id="add-form" novalidate autocomplete="off">
+          <div class="add-head">
+            <h3>Add a link</h3>
+            <p>Paste any URL and give it a name. It's saved instantly.</p>
+          </div>
+          <div class="add-grid">
+            <div class="field">
+              <label for="link-url">URL</label>
+              <div class="input-wrap">
+                <span class="lead" id="url-icon" aria-hidden="true"><svg class="i"><use href="#i-link"/></svg></span>
+                <input class="input" id="link-url" name="url" type="text" inputmode="url" placeholder="example.com/something-great" aria-describedby="url-error" enterkeyhint="next">
+              </div>
+            </div>
+            <div class="field">
+              <label for="link-name">Name</label>
+              <div class="input-wrap">
+                <span class="lead" aria-hidden="true"><svg class="i"><use href="#i-tag"/></svg></span>
+                <input class="input" id="link-name" name="name" type="text" placeholder="What should it be called?" maxlength="120" enterkeyhint="done">
+              </div>
+            </div>
+            <button class="btn primary add-btn" type="submit">
+              <svg class="i"><use href="#i-plus"/></svg>
+              <span>Add link</span>
+            </button>
+          </div>
+          <p class="field-error" id="url-error" role="alert"></p>
+        </form>
+
+        <div class="panel-bar" id="links-bar" hidden>
+          <p class="status" id="links-meta"></p>
+          <div class="bar-actions">
+            <button class="btn ghost sm" id="import-btn" type="button"><svg class="i"><use href="#i-upload"/></svg><span>Import</span></button>
+            <button class="btn ghost sm" id="export-btn" type="button"><svg class="i"><use href="#i-download"/></svg><span>Export</span></button>
+          </div>
+        </div>
+
+        <ul class="link-list" id="link-list" aria-label="Saved links"></ul>
+        <div class="empty" id="links-empty" hidden></div>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Links you add live in this browser. Use <strong>Export</strong> and <strong>Import</strong> to move them to another device.</p>
+      <p class="shortcuts" aria-hidden="true">
+        <span><kbd>/</kbd> search</span>
+        <span><kbd>1</kbd><kbd>2</kbd> switch tabs</span>
+        <span><kbd>Esc</kbd> clear</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Quick look -->
+  <dialog class="quicklook" id="quicklook" aria-labelledby="ql-title">
+    <div class="ql-shell">
+      <header class="ql-head">
+        <div class="ql-info">
+          <h2 id="ql-title"></h2>
+          <a id="ql-url" href="#" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="ql-tools">
+          <div class="seg" role="group" aria-label="Preview size">
+            <button type="button" data-size="desktop" aria-pressed="true" aria-label="Desktop width" data-tip="Desktop" data-tip-pos="bottom"><svg class="i"><use href="#i-monitor"/></svg></button>
+            <button type="button" data-size="mobile" aria-pressed="false" aria-label="Phone width" data-tip="Phone" data-tip-pos="bottom"><svg class="i"><use href="#i-phone"/></svg></button>
+          </div>
+          <a class="btn primary sm" id="ql-open" href="#" target="_blank" rel="noopener">
+            <span>Open</span><svg class="i"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <button class="icon-btn" id="ql-close" type="button" aria-label="Close preview" data-tip="Close" data-tip-pos="bottom-end">
+            <svg class="i"><use href="#i-x"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="ql-stage" id="ql-stage" data-size="desktop">
+        <div class="ql-frame-wrap">
+          <iframe id="ql-frame" title="Site preview" loading="eager" referrerpolicy="no-referrer"></iframe>
+          <div class="ql-loader" aria-hidden="true"><span class="spinner"></span></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="sr-only" id="announcer" aria-live="assertive"></div>
+</body>
+</html>
